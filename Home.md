@@ -1,4 +1,12 @@
 ### 搜索数据
+{  
+"query":{  
+&emsp;"match_all":{}  
+ },  
+"_source":["xxx","xx"]&emsp;--返回的字段名  
+"from":10,&emsp;--分页起始    
+"size":10&emsp;--分页每页的size    
+}  
 
 ### 更新文档
 > 1. 检索现有文档
