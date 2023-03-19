@@ -62,12 +62,12 @@ must_not-匹配查询的文档会被移出结果集合
 过滤器：{"query":{"filtered":{"query":{"match_all":{}},"filter":{"prefix":{"title":"xxx"}}}}}  
   
 ## 使用过滤器查询字段存在性  
-默认情况下，下边两个都会被缓存
+默认情况下，下边两个都会被缓存  
 **exists过滤器**  
 只查找在特定字段有值的文档  
-{"query":{"filtered":{"query":{"match_all":{}},"filter":{"exists":{"field":"location.geolocation"}}}}}  
+{"query":{"filtered":{"query":{"match_all":{}},"filter":{"exists":{"field":"location.geolocation"}}}}}    
 **missing过滤器**  
-可以搜索字段里没有值或是映射时指定的默认值文档&emsp;existence=true，字段不存在，existence=false，字段存在但值为null_value
+可以搜索字段里没有值或是映射时指定的默认值文档&emsp;existence=true，字段不存在，existence=false，字段存在但值为null_value  
 {"query":{"filtered":{"query":{"match_all":{}},"filter":{"missing":{"field":"xxx","existence":true,"null_value":true}}}}}   
 
 
