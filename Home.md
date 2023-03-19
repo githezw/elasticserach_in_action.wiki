@@ -1,4 +1,4 @@
-### 搜索数据
+# 搜索数据
 {  
 "query":{  
 &emsp;"match_all":{}  
@@ -7,6 +7,32 @@
 "from":10,&emsp;--分页起始    
 "size":10&emsp;--分页每页的size    
 }  
+
+## 基础查询  
+**match_all** 返回所有文档  
+1.希望使用过滤器(完全不关心文档得分)而不是查询的时候  
+2.希望返回被搜索的全部文档  
+  
+**query_string** 默认情况下会搜索_all字段(太强大，有风险)  
+{"query":{"query_string":{"query":"xxx"}}}
+  
+**term查询和term过滤器** 可以指定需要搜索的文档字段,但没有经过分析,文档中的词条必须要精确匹配。  
+{"query":{"term":{"tags":"xxx"}}}  
+  
+**terms查询**  
+
+
+
+## 过滤器
+比普通查询更快，还可以被缓存。过滤器不需要给文档计算得分，而查询需要给文档计算得分才返回文档;  
+过滤结果在位集合中缓存;  
+{  
+"query":{  
+&emsp;"filtered":{  
+&emsp;&emsp;"query":{"match":{"title":"xxx"}},  
+&emsp;&emsp;"filter":{"term":{"host": "xxx"}}  
+&emsp;}  
+}}  
 
 ### 更新文档
 > 1. 检索现有文档
