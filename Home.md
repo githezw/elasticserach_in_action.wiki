@@ -9,17 +9,35 @@
 }  
 
 ## 基础查询  
-**match_all** 返回所有文档  
+**match_all**&emsp;返回所有文档  
 1.希望使用过滤器(完全不关心文档得分)而不是查询的时候  
 2.希望返回被搜索的全部文档  
   
-**query_string** 默认情况下会搜索_all字段(太强大，有风险)  
+**query_string**&emsp;默认情况下会搜索_all字段(太强大，有风险)  
 {"query":{"query_string":{"query":"xxx"}}}
   
-**term查询和term过滤器** 可以指定需要搜索的文档字段,但没有经过分析,文档中的词条必须要精确匹配。  
+**term查询和term过滤器**&emsp;可以指定需要搜索的文档字段,但没有经过分析,文档中的词条必须要精确匹配。  
 {"query":{"term":{"tags":"xxx"}}}  
   
-**terms查询**  
+**terms查询**&emsp;可以搜索文档字段中的多个词条  
+{"query":{"term":{"tags":["XXX1","XXX2"]}}}  
+minimum_should_match 可以强制规定每篇文档中匹配词条的最小数量  
+  
+**match查询**  
+1.布尔查询行为&emsp;默认or操作符  
+{"query":{"match":{"name":"xxx xxx", "operator": "and"}}}  
+2.词组查询行为&emsp;slop=1,代表词条中间有1个间隔，默认0  
+{"query":{"match":{"name":{"type":"phrase","query":"xxx1 xxx2","slop":1}}}}    
+3.phrase_prefix查询&emsp;和词组中最后一个词条进行前缀匹配, eg.匹配字段需要包含xxx1和另一个以xxx2开头的词条。max_expansions设置最大的前缀扩展数量  
+{"query":{"match":{"name":{"type":"phrase_prefix","query":"xxx1 xxx2","max_expansions":1}}}}  
+4.multi_match匹配多个字段&emsp;允许搜索多个字段的值  
+{"query":{"multi_match":{"query":"xxx xxx", "fields": ["xxx1","xxx2"]}}}  
+
+## 组合查询和复合查询  
+must-只有匹配上查询的结果才会返回    
+should-只有匹配上指定数量子句的文档才会被返回&emsp;minimum_should_match 最小的should子句匹配数,没有must默认1，有must默认0  
+must_not-匹配查询的文档会被移出结果集合  
+{"query":{"bool":{"must":[{"term":{"attendees":"xxx"}}],"should":[{"term":{"attendees":"xxx1"}},{"term":{"attendees":"xxx2"}}],"must_not":[{"range":{"date":{"lt":"xxxx-xx-xx"}}}],"minimum_should_match":1}}}   
 
 
 
