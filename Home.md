@@ -16,7 +16,7 @@
 **query_string**&emsp;默认情况下会搜索_all字段(太强大，有风险)  
 {"query":{"query_string":{"query":"xxx"}}}
   
-**term查询和term过滤器**&emsp;可以指定需要搜索的文档字段,但没有经过分析,文档中的词条必须要精确匹配。  
+**term查询和term过滤器**&emsp;可以指定需要搜索的文档字段。字段没有经过分析,文档中的词条必须要精确匹配。  
 {"query":{"term":{"tags":"xxx"}}}  
   
 **terms查询**&emsp;可以搜索文档字段中的多个词条  
@@ -38,8 +38,7 @@ must-只有匹配上查询的结果才会返回
 should-只有匹配上指定数量子句的文档才会被返回&emsp;minimum_should_match 最小的should子句匹配数,没有must默认1，有must默认0  
 must_not-匹配查询的文档会被移出结果集合  
 {"query":{"bool":{"must":[{"term":{"attendees":"xxx"}}],"should":[{"term":{"attendees":"xxx1"}},{"term":{"attendees":"xxx2"}}],"must_not":[{"range":{"date":{"lt":"xxxx-xx-xx"}}}],"minimum_should_match":1}}}   
-
-
+也可用bool过滤器版本-省略  
 
 ## 过滤器
 比普通查询更快，还可以被缓存。过滤器不需要给文档计算得分，而查询需要给文档计算得分才返回文档;  
@@ -50,7 +49,27 @@ must_not-匹配查询的文档会被移出结果集合
 &emsp;&emsp;"query":{"match":{"title":"xxx"}},  
 &emsp;&emsp;"filter":{"term":{"host": "xxx"}}  
 &emsp;}  
-}}  
+}} 
+  
+## 进阶match和过滤器查询  
+**range查询和过滤器**  
+适用于数字、日期、字符串&emsp;  
+查询：{"query":{"range":{"create_on":{"gt":"xxxx-xx-xx","lt":"xxxx-xx-xx"}}}}  
+过滤器：{"query":{"filtered":{"query":{"match_all":{}},"filter":{"range":{"create_on":{"gt":"xxxx-xx-xx","lt":"xxxx-xx-xx"}}}}}}  
+**prefix查询和过滤器**  
+根据前缀来搜索词条，但搜索前缀不会被分析  
+查询：{"query":{"prefix":{"title":"xxx"}}}   
+过滤器：{"query":{"filtered":{"query":{"match_all":{}},"filter":{"prefix":{"title":"xxx"}}}}}  
+  
+## 使用过滤器查询字段存在性  
+默认情况下，下边两个都会被缓存
+**exists过滤器**  
+只查找在特定字段有值的文档  
+{"query":{"filtered":{"query":{"match_all":{}},"filter":{"exists":{"field":"location.geolocation"}}}}}  
+**missing过滤器**  
+可以搜索字段里没有值或是映射时指定的默认值文档&emsp;existence=true，字段不存在，existence=false，字段存在但值为null_value
+{"query":{"filtered":{"query":{"match_all":{}},"filter":{"missing":{"field":"xxx","existence":true,"null_value":true}}}}}   
+
 
 # 更新文档
 > 1. 检索现有文档
