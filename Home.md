@@ -70,6 +70,24 @@ must_not-匹配查询的文档会被移出结果集合
 可以搜索字段里没有值或是映射时指定的默认值文档&emsp;existence=true，字段不存在，existence=false，字段存在但值为null_value  
 {"query":{"filtered":{"query":{"match_all":{}},"filter":{"missing":{"field":"xxx","existence":true,"null_value":true}}}}}   
 
+## 聚集  
+### 度量聚集：  
+min, max, sum, avg, value_count...  
+高级统计：平方，方差，标准差  
+近似统计：百分位（设置百分比区间）&emsp;基数cardinality（某字段唯一值数量，近似计算）  
+### 多桶型聚集：  
+**词条聚集term aggregation**：返回文档中每个词条的频率  
+--include 匹配词条，exclude 不匹配词条，优先级更高，eg. "include": ".*search.*", min_doc_count：最小文档数
+--显著词条 significant_terms 哪些词条比通常情况有更高的频率  
+--background_filter不用使用索引的全部文档  
+**范围聚集range aggregation**：根据范围创建不同的桶  
+--to,from 包含最小值，不包含最大值  
+--date_range 放在范围中的是日期字符串，format定义日期格式  
+**直方图聚集histogram aggregation**：定义间距值来构建多个桶  
+--date_histogram 用于日期  
+--interval 定义间隔
+嵌套聚集nested aggregation，反嵌套聚集reverse nested aggregation，子聚集children aggregation  
+地理距离聚集    
 
 # 更新文档
 > 1. 检索现有文档
