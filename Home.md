@@ -87,7 +87,13 @@ min, max, sum, avg, value_count...
 --date_histogram 用于日期  
 --interval 定义间隔
 嵌套聚集nested aggregation，反嵌套聚集reverse nested aggregation，子聚集children aggregation  
-地理距离聚集    
+地理距离聚集   
+**单桶聚集**  
+--global&emsp;包含索引所有的文档  
+--filter和filters&emsp;包含若干和过滤器相匹配的文档,限制聚集所统计的文档，不会影响查询结果  
+--missing&emsp;包含那些缺乏某个特定字段的文档  
+
+ 
 
 # 更新文档
 > 1. 检索现有文档
