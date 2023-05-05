@@ -86,7 +86,7 @@ min, max, sum, avg, value_count...
 **直方图聚集histogram aggregation**：定义间距值来构建多个桶  
 --date_histogram 用于日期  
 --interval 定义间隔
-嵌套聚集nested aggregation，反嵌套聚集reverse nested aggregation，子聚集children aggregation  
+嵌套聚集nested aggregation，反嵌套聚集reverse nested aggregation，子聚集children aggregation，返回前N个结果的top_hits  
 地理距离聚集   
 **单桶聚集**  
 --global&emsp;包含索引所有的文档  
