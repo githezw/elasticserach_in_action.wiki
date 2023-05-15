@@ -93,6 +93,23 @@ min, max, sum, avg, value_count...
 --filter和filters&emsp;包含若干和过滤器相匹配的文档,限制聚集所统计的文档，不会影响查询结果  
 --missing&emsp;包含那些缺乏某个特定字段的文档  
 
+## 文档间的关系 
+### 对象关系--将一个对象作为文档字段的值  
+&emsp;--适用于每次查询一个字段，查询多个字段会有问题(对象没有边界)；更新一个单独对象，需要重新索引整篇文档  
+### 嵌套文档--必须将type设置成nested，和对象类型做区分   
+&emsp;--嵌套查询和过滤器可以在文档的边界内搜索  
+&emsp;--跨对象的匹配  
+&emsp;&emsp;include_in_root:嵌套文档的字段也会被索引到根文档  
+&emsp;&emsp;include_in_parent:可以将某个嵌套文档的字段索引到最近的父辈文档中  
+&emsp;&emsp;nested查询或过滤器，需要指定path参数  
+&emsp;&emsp;score_mode 为整个分组文档给出一个得分  
+&emsp;&emsp;inner_hits展示匹配上的嵌套文档  
+&emsp;&emsp;按照内嵌文档数值排序,mode:min,max,sum,avg  
+&emsp;&emsp;相比于对象关系查询要更慢；更新子辈需重新索引整篇文档
+### 父子关系  
+### 反规范化  
+
+
  
 
 # 更新文档
